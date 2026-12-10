@@ -1,0 +1,124 @@
+.pageHeader {
+  .bannerArea {
+    position: relative;
+    max-height: 440px;
+    aspect-ratio: 1920 / 440;
+    width: 100%;
+
+    &.boneLoading {
+      background-color: #b8b8b8;
+      background-image: none !important;
+      animation: boneLoadingAnimation infinite 2s ease-in-out;
+      animation-direction: alternate;
+
+      @keyframes boneLoadingAnimation {
+        from {
+          background: #b8b8b8;
+        }
+        to {
+          background: #d4d4d4;
+        }
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    p {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+      pointer-events: none;
+
+      @include rwd1439 {
+        font-size: 2rem;
+      }
+
+      @include rwd1023 {
+        font-size: 1.75rem;
+      }
+
+      @include rwd767 {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+.boxContent {
+  margin: 0 auto;
+
+  .breadBox {
+    padding: 24px 32px 48px;
+    display: flex;
+    align-items: center;
+    gap: 0 4px;
+
+    @include rwd1023 {
+      padding: 20px 20px 40px;
+    }
+
+    @include rwd767 {
+      padding: 8px 20px 32px;
+    }
+
+    > * {
+      display: flex;
+      align-items: center;
+      gap: 0 8px;
+      font-weight: 600;
+      font-size: 1.125rem;
+
+      @include rwd1023 {
+        font-size: 1rem;
+      }
+
+      @include rwd767 {
+        font-size: 0.875rem;
+      }
+
+      &:not(:last-child)::after {
+        content: "/";
+      }
+
+      &:nth-child(2)::after {
+        color: $main_orange;
+      }
+    }
+
+    .home {
+      &:hover {
+        svg path {
+          fill: $main_light_blue;
+        }
+      }
+
+      svg {
+        @include rwd1023 {
+          width: 18px;
+        }
+
+        @include rwd767 {
+          width: 16px;
+        }
+
+        path {
+          transition: $tr_F;
+        }
+      }
+    }
+
+    .now {
+      color: $main_orange;
+    }
+  }
+}

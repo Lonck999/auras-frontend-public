@@ -1,0 +1,172 @@
+footer {
+  width: 100%;
+  
+  .mapArea {
+    background: linear-gradient(256deg, #0053bf 0%, $main_blue 100%);
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -25px;
+      width: 100px;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(45deg, #fff 5%, $main_gray, #fff 100%);
+      opacity: 0.1;
+      transform: skew(140deg);
+    }
+
+    .boxContent {
+      margin: 0 auto;
+      padding: 48px 32px;
+
+      @include rwd1023 {
+        padding: 48px 16px;
+      }
+
+      @include rwd767 {
+        display: none;
+      }
+
+      .mapBox {
+        display: flex;
+        justify-content: center;
+
+        > li {
+          width: calc(100% / 5);
+
+          p {
+            color: #fff;
+            font-size: 1.25rem;
+            padding: 0 0 8px 8px;
+            font-weight: 700;
+
+            @include rwd1439{
+              font-size: 1rem;
+            }
+          }
+
+          ul {
+            border-top: 1px solid #fff;
+
+            li {
+              padding: 16px 0 0 8px;
+
+              &:first-of-type {
+                padding: 12px 0 0 8px;
+              }
+
+              a {
+                color: #fff;
+                font-size: 1.125rem;
+                display: inline-flex;
+                font-weight: 600;
+                position: relative;
+
+                @include rwd1439{
+                  font-size: 0.875rem;
+                }
+
+                &:hover::before {
+                  height: calc(100%);
+                  top: 2px;
+                }
+
+                &::before {
+                  content: "";
+                  position: absolute;
+                  display: block;
+                  width: 2px;
+                  height: 0%;
+                  border-radius: 1px;
+                  top: 50%;
+                  left: -6px;
+                  background: #fff;
+                  transition: $tr_H, $tr_Tp;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .copyrightArea {
+    background: $main_blue;
+    padding: 16px 0;
+
+    @include rwd767 {
+      padding: 0;
+      background: none;
+    }
+
+    .boxContent {
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+
+      @include rwd1023 {
+        padding: 0 16px;
+      }
+
+      @include rwd767 {
+        padding: 0;
+        flex-direction: column;
+      }
+  
+      a {
+        display: flex;
+        align-items: center;
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 600;
+
+        @include rwd767 {
+          width: 100%;
+          background: linear-gradient(259deg,#0053BF,$main_blue);
+          padding: 16px;
+          font-size: $FXS;
+        }
+  
+        img {
+          width: 56px;
+          margin: 0 12px 0 0;
+
+          @include rwd767 {
+            margin: 0 8px 0 0;
+            width: 43px;
+          }
+        }
+      }
+  
+      p {
+        color: #fff;
+
+        @include rwd1023 {
+          font-size: 0.875rem;
+        }
+
+        @include rwd767 {
+          font-size: 0.75rem;
+          width: 100%;
+          text-align: center;
+          background: $main_blue;
+          padding: 2px 0;
+        }
+
+        br{
+          display: none;
+
+          @include rwd767 {
+            display: block;
+          }
+        }
+      }
+    }
+  }
+}

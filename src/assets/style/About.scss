@@ -1,0 +1,335 @@
+// .factoryBox {
+//   display: flex;
+//   flex-wrap: wrap;
+//   gap: 48px;
+
+//   .factory {
+//     width: calc((100% - 48px) / 2);
+
+//     .imgBox {
+//       position: relative;
+//       margin: 0 0 52px;
+
+//       &.fat {
+//         margin: 0 0 70px;
+//       }
+
+//       .title {
+//         position: absolute;
+//         bottom: 8px;
+//         left: 50%;
+//         translate: -50% 50%;
+//         padding: 8px 24px;
+//         background: $main_light_blue;
+//         color: #fff;
+//         font-size: 1.75rem;
+//         word-break: keep-all;
+//         white-space: nowrap;
+//         text-align: center;
+//       }
+//     }
+
+//     ul {
+//       padding: 0 0 0 2rem;
+
+//       li {
+//         list-style: disc;
+//         text-indent: -4rem;
+//         padding: 0 0 0 4rem;
+
+//         &.email {
+//           text-indent: -5.5rem;
+//           padding: 0 0 0 5.5rem;
+//         }
+//       }
+//     }
+//   }
+// }
+
+.majorEventBox {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px #00000014;
+
+  > li {
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: rgba(#000000,0.05);
+
+    &:nth-child(even) {
+      color: $main_light_blue;
+      background: rgba(#FFFFFF,0.7);
+
+      &::before {
+        background: #4063ac;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 92px;
+      height: 100%;
+      background: $main_light_blue;
+      z-index: 1;
+
+      @include rwd1439 {
+        width: 72px;
+      }
+
+      @include rwd1023 {
+        width: 60px;
+      }
+
+      @include rwd767 {
+        width: 50px;
+      }
+    }
+
+    &.focus {
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 92px;
+        width: 16px;
+        height: 100%;
+        background: #DE6E40;
+        clip-path: polygon(100% 50%, 0 0, 0 100%);
+        z-index: 0;
+
+        @include rwd1439{
+          left: 72px;
+        }
+
+        @include rwd1023{
+          left: 60px;
+        }
+
+        @include rwd767{
+          left: 50px;
+        }
+      }
+    }
+
+    .year {
+      position: relative;
+      z-index: 2;
+      font-size: $FM;
+      font-weight: 600;
+      min-width: 92px;
+      text-align: center;
+      color: #fff;
+
+      @include rwd1439 {
+        font-size: 1.25rem;
+        min-width: 72px;
+      }
+
+      @include rwd1023 {
+        font-size: 1rem;
+        min-width: 60px;
+      }
+
+      @include rwd767 {
+        font-size: $FXS;
+        min-width: 50px;
+      }
+    }
+
+    .eventList {
+      padding: 0 0 0 54px;
+      // background: #f1f1f1;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+
+      @include rwd1439 {
+        padding: 0 0 0 44px;
+      }
+
+      // @include rwd1023 {
+      //   padding: 0 0 0 32px;
+      // }
+
+      @include rwd767 {
+        padding: 2px 0 2px 44px;
+      }
+
+      li {
+        padding: 12px 24px 12px 0;
+        list-style: disc;
+        font-size: 1.125rem;
+        font-weight: 600;
+
+        @include rwd1439 {
+          font-size: 1rem;
+        }
+
+        @include rwd1023 {
+          font-size: 0.875rem;
+          padding: 8px 16px 8px 0;
+        }
+
+        @include rwd767 {
+          font-size: 0.75rem;
+          padding: 6px 8px 6px 0;
+        }
+
+        &:only-of-type {
+          list-style: none;
+          margin-left: -30px;
+
+          @include rwd1439 {
+            margin-left: -20px;
+          }
+
+          @include rwd1023 {
+            margin-left: -20px;
+          }
+
+          @include rwd767 {
+            margin-left: -18px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.latestNewsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 48px 0;
+
+  @include rwd1023 {
+    gap: 40px 0;
+  }
+
+  @include rwd767 {
+    gap: 32px 0;
+  }
+
+  a {
+    display: flex;
+    width: 100%;
+    gap: 0 24px;
+
+    @include rwd1023 {
+      gap: 0 20px;
+    }
+
+    @include rwd767 {
+      gap: 0 16px;
+    }
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0 24px;
+
+    .imgBox {
+      height: 105px;
+      width: 105px;
+      min-width: 105px;
+      border-radius: 12px;
+      background: $main_gray;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left;
+      }
+    }
+
+    .infoBox {
+      width: 100%;
+
+      @include rwd1023 {
+        margin: auto 0 0;
+      }
+
+      .info {
+        padding: 0 0 12px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+
+        @include rwd767 {
+          padding: 0 0 8px;
+        }
+
+        .date {
+          color: $main_blue;
+          font-size: $FM;
+          margin: 0 24px 0 0;
+
+          @include rwd1439 {
+            font-size: 1.25rem;
+          }
+
+          @include rwd1023 {
+            font-size: 1rem;
+          }
+
+          @include rwd767 {
+            font-size: 0.75rem;
+          }
+        }
+
+        .type {
+          border-radius: 17px;
+          background: linear-gradient(#0053bf, $main_blue);
+          color: #fff;
+          font-size: 1.125rem;
+          font-weight: 600;
+          padding: 4px 16px;
+          min-width: 104px;
+          display: inline-flex;
+          height: 34px;
+
+          @include rwd1439 {
+            font-size: 1rem;
+          }
+
+          @include rwd1023 {
+            font-size: 0.875rem;
+          }
+
+          @include rwd767 {
+            font-size: 0.75rem;
+          }
+        }
+      }
+
+      .title {
+        display: block;
+        padding: 12px 0 0;
+        border-top: 1px solid $main_gray;
+        font-size: $FM;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+
+        @include rwd1439 {
+          font-size: 1.25rem;
+        }
+
+        @include rwd1023 {
+          font-size: 1rem;
+        }
+
+        @include rwd767 {
+          font-size: 0.75rem;
+          padding: 8px 0 0;
+        }
+      }
+    }
+  }
+}

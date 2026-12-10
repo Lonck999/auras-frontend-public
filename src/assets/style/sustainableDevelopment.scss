@@ -1,0 +1,487 @@
+.expandList {
+  display: flex;
+  gap: 24px;
+
+  @include rwd1439 {
+    gap: 12px;
+  }
+
+  @include rwd767 {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  li {
+    width: calc((100% - 120px) / 6);
+    background: rgba($main, 0.05);
+    border-radius: 12px;
+    box-shadow: 0px 3px 10px #0000001a;
+    transition: $tr_Bg;
+
+    @include rwd1439 {
+      width: calc((100% - 60px) / 6);
+    }
+
+    @include rwd767 {
+      width: calc((100% - 16px) / 2);
+    }
+
+    &:hover,
+    &.focus {
+      background: $main_light_blue;
+
+      a {
+        .imgBox {
+          svg {
+            path {
+              fill: #fff;
+            }
+          }
+        }
+
+        > svg {
+          g {
+            opacity: 1;
+
+            path {
+              fill: $main_orange;
+            }
+          }
+        }
+
+        p {
+          color: #fff;
+        }
+      }
+    }
+
+    &.focus {
+      a {
+        > svg {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px 0;
+      height: 100%;
+      width: 100%;
+      padding: 32px 24px 8px;
+
+      @include rwd1439 {
+        padding: 28px 12px 8px;
+      }
+
+      @include rwd767 {
+        gap: 16px 0;
+        padding: 24px 24px 8px;
+      }
+
+      .imgBox {
+        width: 80px;
+        aspect-ratio: 1/1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include rwd1439 {
+          width: 64px;
+        }
+
+        @include rwd767 {
+          width: 64px;
+        }
+
+        svg {
+          path {
+            fill: $main_light_blue;
+          }
+        }
+      }
+
+      >svg {
+        transition: $tr_T;
+        width: 20px;
+
+        @include rwd1439 {
+          width: 14px;
+        }
+
+        @include rwd767 {
+          width: 10px;
+        }
+
+        g {
+          transition: $tr_Op;
+        }
+        path {
+          transition: $tr_F;
+        }
+      }
+
+      p {
+        color: $main_light_blue;
+        font-size: $FS;
+        font-weight: 600;
+        text-align: center;
+        margin: auto 0;
+        transition: $tr_C;
+
+        @include rwd1439 {
+          font-size: 0.875rem;
+        }
+
+        @include rwd767 {
+          font-size: 0.75rem;
+        }
+      }
+    }
+  }
+}
+
+.expandInfo {
+  display: flex;
+  background: rgba($main, 0.05);
+  padding: 48px;
+  border-radius: 12px;
+
+  @include rwd1439 {
+    padding: 32px;
+    flex-direction: column;
+  }
+
+  @include rwd1023 {
+    padding: 24px;
+  }
+
+  @include rwd767 {
+    padding: 16px;
+  }
+
+  > li {
+    padding: 0 24px;
+    width: 100%;
+    position: relative;
+
+    @include rwd1439 {
+      padding: 16px 0;
+    }
+
+    &::before {
+      content: "";
+      width: 1px;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: rgba(#707070, 0.15);
+      box-shadow: 0px 3px 6px #00000029;
+
+      @include rwd1439 {
+        width: 100%;
+        height: 1px;
+        top: auto;
+        right: auto;
+        bottom: 0;
+        left: 0;
+      }
+    }
+
+    &:first-child {
+      padding-left: 0;
+
+      @include rwd1439 {
+        padding-top: 0;
+      }
+    }
+
+    &:last-child {
+      padding-right: 0;
+
+      @include rwd1439 {
+        padding-bottom: 0;
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .expandTitle {
+      color: $main_orange;
+      margin: 0 0 24px;
+      // white-space: nowrap;
+      word-break: keep-all;
+
+      @include rwd1679 {
+        font-size: 1.25rem;
+      }
+
+      @include rwd1439 {
+        margin: 0 0 16px;
+        // white-space: wrap;
+        word-break: break-word;
+      }
+
+      @include rwd1023 {
+        margin: 0 0 12px;
+      }
+
+      @include rwd767 {
+        margin: 0 0 8px;
+      }
+    }
+
+    .expandContent {
+      font-size: $FS;
+
+      @include rwd1439 {
+        font-size: 1rem;
+      }
+
+      @include rwd1023 {
+        font-size: 0.875rem;
+      }
+
+      @include rwd767 {
+        font-size: 0.75rem;
+      }
+
+      ul {
+        li {
+          text-indent: -1rem;
+          padding-left: 1rem;
+        }
+      }
+    }
+  }
+}
+
+.expandGridBox {
+  display: none;
+
+  @include rwd767 {
+    display: grid;
+    overflow: hidden;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
+  }
+
+  &.focus {
+    @include rwd767 {
+      grid-template-rows: 1fr;
+    }
+
+    .expandInfo {
+      @include rwd767 {
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+    }
+  }
+
+  .expandInfo {
+    @include rwd767 {
+      min-height: 0;
+      padding: 0 16px;
+    }
+  }
+}
+
+.fileDownloadBox {
+  padding: 0 0 24px;
+
+  &:not(:first-of-type) {
+    margin: 48px 0 0;
+
+    @include rwd1439 {
+      margin: 32px 0 0;
+    }
+
+    @include rwd1023 {
+      margin: 24px 0 0;
+    }
+
+    @include rwd767 {
+      margin: 16px 0 0;
+    }
+  }
+
+  &:not(:last-of-type) {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: rgba(#707070, 0.15);
+      box-shadow: 0px 3px 6px #00000029;
+    }
+  }
+
+  .fileTypeTitle {
+    color: $main_light_blue;
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 48px 0 0;
+
+    @include rwd1439 {
+      margin: 32px 0 0;
+    }
+
+    @include rwd1023 {
+      margin: 24px 0 0;
+      gap: 16px;
+    }
+
+    @include rwd767 {
+      margin: 16px 0 0;
+    }
+
+    li {
+      width: calc((100% - 96px) / 5);
+
+      @include rwd1679 {
+        width: calc((100% - 72px) / 4);
+      }
+
+      @include rwd1023 {
+        width: calc((100% - 32px) / 3);
+      }
+
+      @include rwd767 {
+        width: calc((100% - 16px) / 2);
+      }
+
+      &:hover {
+        .imgBox:not(.disabled) {
+          &::before {
+            opacity: 1;
+          }
+
+          .imgBtnBox {
+            pointer-events: all;
+            opacity: 1;
+          }
+        }
+
+        .title {
+          color: $main_orange;
+        }
+      }
+
+      .imgBox {
+        position: relative;
+        height: 164px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url("@/assets/image/sustainableDevelopment/fileCover.png")
+          no-repeat;
+        background-size: cover;
+
+        &:has(img) {
+          background: #fff;
+        }
+
+        @include rwd767 {
+          height: 103px;
+        }
+
+        &.disabled .imgBtnBox {
+          display: none;
+        }
+
+        &::before {
+          content: "";
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          background: rgba(#000, 0.3);
+          top: 0;
+          left: 0;
+          opacity: 0;
+          transition: $tr_Op;
+        }
+
+        img {
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .imgBtnBox {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          display: flex;
+          opacity: 0;
+          pointer-events: none;
+          transition: $tr_Op;
+
+          > a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            box-shadow: 0px 2px 4px #00000040;
+            transition: $tr_Bg;
+
+            &:hover {
+              background: $main_light_blue;
+
+              svg path {
+                fill: #fff;
+              }
+            }
+
+            svg path {
+              transition: $tr_F;
+            }
+          }
+
+          .exBtn {
+            margin: 0 0 0 16px;
+          }
+        }
+      }
+
+      .title {
+        text-align: center;
+        margin: 24px 0 0;
+        transition: $tr_C;
+        white-space: nowrap;
+
+        @include rwd1439 {
+          margin: 16px 0 0;
+        }
+
+        @include rwd1023 {
+          margin: 12px 0 0;
+        }
+
+        @include rwd767 {
+          margin: 8px 0 0;
+        }
+      }
+    }
+  }
+
+  .expandBox {
+    margin: 24px 0 0;
+  }
+}

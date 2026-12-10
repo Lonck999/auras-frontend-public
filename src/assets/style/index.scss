@@ -1,0 +1,1270 @@
+main {
+  > div:not(.bannerArea) {
+    padding: 100px 32px 0 32px;
+
+    @include rwd1023 {
+      padding: 60px 16px 0 16px;
+    }
+
+    @include rwd767 {
+      padding: 40px 16px 0 16px;
+    }
+  }
+
+  .bannerArea {
+    position: relative;
+    aspect-ratio: 1920 / 817;
+    
+    .carousel {
+      // max-height: calc(100vh - 111px);
+      // min-height: calc(100vh - 111px);
+      width: 100%;
+
+      a {
+        display: block;
+        width: 100%;
+        max-height: calc(100vh - 111px);
+      }
+
+      img,video {
+        max-height: calc(100vh - 111px);
+        width: 100%;
+        aspect-ratio: 1920 / 817;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+
+  .solutionArea {
+    display: flex;
+    justify-content: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    @include rwd1439 {
+      padding: 80px 32px 52px;
+    }
+
+    @include rwd1023 {
+      padding: 64px 16px 14px;
+    }
+
+    .boxContent {
+      text-align: center;
+
+      .solutionLinkBox {
+        display: flex;
+        justify-content: center;
+        gap: 0 64px;
+
+        @include rwd1439 {
+          gap: 0 16px;
+        }
+
+        @include rwd767 {
+          gap: 22px 0px;
+          flex-direction: column;
+        }
+
+        .solutionLink {
+          flex: 1;
+          border-radius: 12px;
+          color: #fff;
+          text-shadow: 3px 3px 0px #000000cc;
+          font-size: $FL;
+          position: relative;
+          border: 4px solid $main_orange;
+          translate: 8px 8px;
+          aspect-ratio: 800 / 180;
+
+          @include rwd1439 {
+            font-size: $FS;
+            border: 3px solid $main_orange;
+          }
+
+          @include rwd767 {
+            border: 2px solid $main_orange;
+            translate: 6px 6px;
+            text-shadow: 2px 1px 0px #000000cc;
+            width: 100%;
+            border-radius: 8px;
+          }
+
+          &::after {
+            content: attr(data-content);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            transition: $tr_T;
+            // border-radius: 12px;
+
+            @include rwd1023 {
+              top: -8px;
+              left: -8px;
+              width: calc(100% + 4px);
+              height: calc(100% + 4px);
+              // border-radius: 8px;
+            }
+          }
+
+          video {
+            content: attr(data-content);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            border-radius: 12px;
+            transition: $tr_T;
+            object-fit: cover;
+
+            @include rwd1023 {
+              top: -8px;
+              left: -8px;
+              width: calc(100% + 4px);
+              height: calc(100% + 4px);
+              border-radius: 8px;
+            }
+          }
+
+          // &:first-child::after {
+          //   background: url("@/assets/image/index/solution_01.gif") no-repeat;
+          //   background-size: cover;
+          // }
+
+          // &:last-child::after {
+          //   background: url("@/assets/image/index/solution_02.gif") no-repeat;
+          //   background-size: cover;
+          // }
+
+          &:hover::after, &:hover video {
+            transform: scale(1.01);
+          }
+        }
+      }
+    }
+  }
+
+  .groupBg {
+    background-size: 100%;
+
+    .applicationsArea {
+      display: flex;
+      justify-content: center;
+
+      .boxContent {
+        text-align: center;
+
+        .content {
+          margin: 0 0 48px 0;
+          font-size: 1.25rem;
+
+          @include rwd1439 {
+            font-size: 1.125rem;
+          }
+
+          @include rwd1023 {
+            margin: 0 0 24px 0;
+            font-size: 14px;
+            text-align: left;
+            letter-spacing: -0.9px;
+          }
+        }
+
+        .applicationBox {
+          display: flex;
+          justify-content: space-between;
+          gap: 0 56px;
+
+          @include rwd1679 {
+            gap: 0 40px;
+          }
+
+          @include rwd1439 {
+            gap: 0 24px;
+          }
+
+          @include rwd1023 {
+            gap: 0 16px;
+          }
+
+          @include rwd767 {
+            flex-wrap: wrap;
+            gap: 64px 16px;
+          }
+
+          .application {
+            width: calc((100% - 168px) / 4);
+            position: relative;
+
+            @include rwd1679 {
+              width: calc((100% - 120px) / 4);
+            }
+
+            @include rwd1439 {
+              width: calc((100% - 72px) / 4);
+            }
+
+            @include rwd1023 {
+              width: calc((100% - 48px) / 4);
+            }
+
+            @include rwd767 {
+              width: calc((100% - 16px) / 2);
+            }
+
+            @include rwd576 {
+            }
+
+            .applicationInfo {
+              background: url("@/assets/image/index/applications_05.webp")
+                no-repeat;
+                background-repeat: no-repeat;
+              background-size: cover;
+              width: 100%;
+              aspect-ratio: 378/392;
+              border-radius: 12px;
+              padding: 24px 0 0 24px;
+              text-align: left;
+
+              @include rwd1023 {
+                padding: 12px 0 0 12px;
+              }
+
+              @include rwd576 {
+                aspect-ratio: 151/158;
+                padding: 8px 0 0 8px;
+              }
+
+              .title {
+                font-weight: 600;
+                color: #fff;
+                font-size: $FL;
+
+                @include rwd1679 {
+                  font-size: $FM;
+                }
+
+                @include rwd1439 {
+                  font-size: 1.25rem;
+                }
+
+                @include rwd1023 {
+                  font-size: 1rem;
+                }
+
+                @include rwd576 {
+                  font-size: $FXS;
+                }
+              }
+
+              .engTitle {
+                color: #fff;
+                font-size: $FM;
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                margin: 8px 0 0;
+                z-index: 3;
+
+                @include rwd1679 {
+                  font-size: 1.25rem;
+                }
+
+                @include rwd1439 {
+                  font-size: 1rem;
+                }
+
+                @include rwd1023 {
+                  font-size: 0.875rem;
+                  margin: 6px 0 0;
+                }
+
+                @include rwd767 {
+                  margin: 0;
+                }
+
+                @include rwd576 {
+                  font-size: 0.75rem;
+                }
+
+                &::after {
+                  content: "";
+                  position: absolute;
+                  bottom: -20px;
+                  left: 0;
+                  background: $main_orange;
+                  width: 100%;
+                  height: 6px;
+                  border-radius: 4px;
+
+                  @include rwd1023 {
+                    bottom: -8px;
+                    height: 2px;
+                  }
+                }
+              }
+            }
+
+            img {
+              height: 128.57%;
+              position: absolute;
+              top: 0;
+              right: 0;
+              transition: $tr_T, $tr_Rt, $tr_Tp;
+              max-width: none;
+
+              &:hover {
+                transform: scale(1.06);
+                top: 11px;
+                right: 9px;
+
+                @include rwd1679 {
+                  right: 8px;
+                }
+
+                @include rwd1023 {
+                  transform: scale(1);
+                  top: 0;
+                  right: 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .aboutArea {
+      display: flex;
+      justify-content: center;
+      padding: 180px 0 0 0;
+      flex-wrap: wrap;
+      position: relative;
+
+      @include rwd1279 {
+        padding: 150px 0 0 0;
+      }
+
+      @include rwd1023 {
+        padding: 120px 0 0 0;
+      }
+
+      @include rwd767 {
+        padding: 78px 0 0 0;
+      }
+
+      &::before {
+        content: "";
+        background: url("@/assets/image/index/about_00.webp") no-repeat;
+        background-size: contain;
+        position: absolute;
+        width: calc(100% + 64px);
+        height: 100%;
+        top: 200px;
+        left: -32px;
+        pointer-events: none;
+
+        @include rwd1023 {
+          width: calc(100% + 32px);
+          left: -16px;
+        }
+      }
+
+      .mainTitle {
+        position: relative;
+      }
+
+      .aboutBox {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        margin: 24px 0 0 0;
+        gap: 0 200px;
+
+        @include rwd1279 {
+          gap: 0;
+          justify-content: space-around;
+        }
+
+        @include rwd1023 {
+          gap: 32px 0;
+          flex-wrap: wrap;
+          margin: 0;
+          justify-content: space-between;
+        }
+
+        .about {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          z-index: 2;
+
+          @include rwd1023 {
+            justify-content: center;
+            flex-direction: row;
+            width: calc((100% - 30px) / 2);
+            gap: 8px 12px;
+          }
+
+          &:nth-child(1) img {
+            width: 76.66%;
+
+            @include rwd1023 {
+              width: 66.66%;
+            }
+          }
+
+          &:nth-child(2) img {
+            width: 46.66%;
+
+            @include rwd1023 {
+              width: 40.57%;
+            }
+          }
+
+          &:nth-child(3) {
+            .imgBox {
+              @include rwd1023 {
+                order: 2;
+              }
+            }
+
+            .infoBox {
+              @include rwd1023 {
+                order: 1;
+                text-align: right;
+              }
+            }
+
+            img {
+              width: 53.33%;
+
+              @include rwd1023 {
+                width: 46.37%;
+              }
+            }
+          }
+
+          &:nth-child(4) {
+            .imgBox {
+              @include rwd1023 {
+                order: 2;
+              }
+            }
+
+            .infoBox {
+              @include rwd1023 {
+                order: 1;
+                text-align: right;
+              }
+            }
+
+            img {
+              width: 46.66%;
+
+              @include rwd1023 {
+                width: 40.57%;
+              }
+            }
+          }
+
+          &:hover .imgBox {
+            // outline: $main_light_blue solid 12px;
+
+            @include rwd1279 {
+              // outline: $main_light_blue solid 9px;
+            }
+
+            @include rwd1023 {
+              // outline: 4px solid $main_light_blue;
+            }
+
+            @include rwd767 {
+              // outline: 5px solid $main_light_blue;
+            }
+
+            &::before {
+              width: calc(100% + 24px);
+              height: calc(100% + 24px);
+
+              @include rwd1279 {
+                width: calc(100% + 18px);
+                height: calc(100% + 18px);
+              }
+
+              @include rwd1023 {
+                width: calc(100% + 8px);
+                height: calc(100% + 8px);
+              }
+
+              @include rwd767 {
+                width: calc(100% + 10px);
+                height: calc(100% + 10px);
+              }
+            }
+
+            &::after {
+              border: $main_light_blue solid 12px;
+              top: -12px;
+              left: -12px;
+              width: calc(100% + 6px);
+              height: calc(100% + 6px);
+
+              @include rwd1279 {
+                border: $main_light_blue solid 9px;
+                top: -9px;
+                left: -9px;
+                width: calc(100% + 4.5px);
+                height: calc(100% + 4.5px);
+              }
+
+              @include rwd1023 {
+                border: 4px solid $main_light_blue;
+                top: -4px;
+                left: -4px;
+                width: calc(100% + 2px);
+                height: calc(100% + 2px);
+              }
+
+              @include rwd767 {
+                border: 5px solid $main_light_blue;
+                top: -5px;
+                left: -5px;
+                width: calc(100% + 2.5px);
+                height: calc(100% + 2.5px);
+              }
+            }
+          }
+
+          .imgBox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 150px;
+            height: 150px;
+            background: #fff;
+            border-radius: 50%;
+            // outline: 6px solid $main_light_blue;
+            transition: $tr_Ol;
+            position: relative;
+
+            @include rwd1279 {
+              width: 120px;
+              height: 120px;
+              // outline: 4px solid $main_light_blue;
+            }
+
+            @include rwd1023 {
+              width: 80px;
+              height: 80px;
+            }
+
+            @include rwd767 {
+              width: 69px;
+              height: 69px;
+              // outline: 5px solid $main_light_blue;
+            }
+
+            &::before {
+              content: "";
+              position: absolute;
+              box-shadow: 0px 2px 5px #0000004d;
+              border-radius: 50%;
+              width: calc(100% + 12px);
+              height: calc(100% + 12px);
+              transition: $tr_H, $tr_W;
+              pointer-events: none;
+
+              @include rwd1279 {
+                width: calc(100% + 8px);
+                height: calc(100% + 8px);
+              }
+
+              @include rwd767 {
+                width: calc(100% + 10px);
+                height: calc(100% + 10px);
+              }
+            }
+
+            &:after {
+              content: "";
+              position: absolute;
+              top: -6px;
+              left: -6px;
+              width: calc(100% + 3px);
+              height: calc(100% + 3px);
+              border: 6px solid $main_light_blue;
+              border-radius: 50%;
+              background: #fff;
+              z-index: -1;
+              transition: all 0.3s ease-out;
+
+              @include rwd1279 {
+                top: -4px;
+                left: -4px;
+                width: calc(100% + 2px);
+                height: calc(100% + 2px);
+                border: 4px solid $main_light_blue;
+              }
+
+              @include rwd767 {
+                top: -5px;
+                left: -5px;
+                width: calc(100% + 2.5px);
+                height: calc(100% + 2.5px);
+                border: 5px solid $main_light_blue;
+              }
+            }
+          }
+
+          .infoBox {
+            margin: 30px 0 0;
+            display: block;
+            text-align: center;
+
+            @include rwd1023 {
+              margin: 0;
+              text-align: left;
+            }
+
+            .title {
+              font-size: $FL;
+              color: $main_light_blue;
+              font-weight: 600;
+
+              @include rwd1279 {
+                font-size: $FM;
+              }
+
+              @include rwd1023 {
+                font-size: $FS;
+              }
+
+              @include rwd767 {
+                font-size: $FXS;
+              }
+            }
+
+            .engTitle {
+              color: $main_orange;
+              font-size: $FM;
+              margin: 4px 0 0;
+
+              @include rwd1279 {
+                font-size: $FS;
+              }
+
+              @include rwd1023 {
+                font-size: 1rem;
+                margin: 0;
+              }
+
+              @include rwd767 {
+                font-size: 0.75rem;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .informationArea {
+      display: flex;
+      justify-content: center;
+      padding: 120px 0 0 0;
+
+      @include rwd1023 {
+        margin: 0;
+        padding: 90px 0 0 0;
+      }
+
+      @include rwd767 {
+        padding: 46px 0 0 0;
+      }
+
+      .boxContent {
+        position: relative;
+        text-align: center;
+
+        .mainTitle {
+          position: absolute;
+          top: 40px;
+          left: 0;
+          z-index: 3;
+
+          @include rwd1023 {
+            position: relative;
+            top: unset;
+            left: unset;
+            display: inline-flex;
+            flex-flow: row;
+          }
+
+          span {
+            margin: 4px 0 0 8px;
+            text-align: left;
+
+            @include rwd1023 {
+              translate: 10px 75%;
+              margin: 0;
+            }
+          }
+
+          &::after {
+            @include rwd1023 {
+              display: none;
+            }
+          }
+        }
+
+        .informationMain {
+          .informationBox {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 0 56px;
+            justify-content: flex-end;
+
+            @include rwd1679 {
+              gap: 0 40px;
+            }
+
+            @include rwd1439 {
+              gap: 0 24px;
+            }
+
+            @include rwd1023 {
+              gap: 0 16px;
+              margin: 0;
+            }
+
+            @include rwd767 {
+              flex-flow: column;
+              gap: 16px 0;
+            }
+
+            .information {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              padding: 0 0 40px;
+              font-size: $FL;
+              color: #fff;
+              font-weight: 600;
+              text-shadow: 3px 3px 0px #000000cc;
+              width: calc((100% - 168px) / 4);
+              border-radius: 12px;
+
+              @include rwd1679 {
+                width: calc((100% - 120px) / 4);
+              }
+
+              @include rwd1439 {
+                width: calc((100% - 72px) / 4);
+                font-size: $FM;
+              }
+
+              @include rwd1023 {
+                font-size: $FS;
+                width: calc((100% - 32px) / 3);
+              }
+
+              @include rwd767 {
+                overflow: visible;
+                width: 100%;
+                position: relative;
+                padding: 0;
+                font-size: 1rem;
+              }
+
+              &:nth-child(1) {
+                span {
+                  img {
+                    left: 0;
+                  }
+                }
+              }
+
+              &::before {
+                @include rwd767 {
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  content: "";
+                  background: linear-gradient(
+                    -65deg,
+                    transparent 0,
+                    transparent 80px,
+                    #0053bf 81px,
+                    #1d2973 100%
+                  );
+                  width: 200px;
+                  height: 100%;
+                  z-index: 1;
+                  opacity: 0.75;
+                  border-radius: 12px 0 0 12px;
+                }
+              }
+
+              &:last-of-type span {
+                &::before,
+                &::after {
+                  content: "";
+                  position: absolute;
+                  background: #f2f2f2;
+                  width: 28px;
+                  height: 50%;
+                  left: -16px;
+                  bottom: 0;
+                  z-index: -1;
+                  display: none;
+
+                  @include rwd767 {
+                    display: block;
+                  }
+                }
+
+                &::after {
+                  content: "";
+                  left: auto;
+                  right: -16px;
+                }
+              }
+
+              &:hover {
+                span {
+                  box-shadow: 0px 0px 35px #0053bf80;
+                }
+
+                img {
+                  transform: scale(1.1);
+
+                  @include rwd1023{
+                    transform: scale(1);
+                  }
+                }
+              }
+
+              span {
+                aspect-ratio: 352/470;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                width: 100%;
+                position: relative;
+                border-radius: 12px;
+                margin: 0 0 24px 0;
+                transition: $tr_Bs;
+
+                @include rwd1023 {
+                  aspect-ratio: 300/360;
+                }
+
+                @include rwd767 {
+                  aspect-ratio: 3/1;
+                  margin: 0;
+                  overflow: visible;
+                }
+
+                &.two {
+                  img:nth-child(1) {
+                    display: block;
+
+                    @include rwd767 {
+                      display: none;
+                    }
+                  }
+
+                  img:nth-child(2) {
+                    display: none;
+
+                    @include rwd767 {
+                      display: block;
+                    }
+                  }
+                }
+              }
+
+              img {
+                width: auto;
+                height: 100%;
+                max-width: unset;
+                position: absolute;
+                object-fit: cover;
+                transition: $tr_T;
+
+                @include rwd767 {
+                  width: 100%;
+                  border-radius: 12px;
+                }
+              }
+
+              b {
+                @include rwd767 {
+                  position: absolute;
+                  top: 50%;
+                  left: 16px;
+                  transform: translateY(-50%);
+                  text-shadow: none;
+                  z-index: 2;
+                  width: 80px;
+                  text-align: right;
+                }
+              }
+            }
+          }
+
+          .imgBox {
+            position: absolute;
+            bottom: 0;
+            right: calc((100vw - 100% - 17px) / 2 * -1);
+            z-index: 1;
+
+            @include rwd1023 {
+              left: -16px;
+              right: auto;
+              width: calc(100% + 32px);
+            }
+
+            &::before {
+              content: "";
+              background: #f2f2f2;
+              width: 100vw;
+              height: 50%;
+              position: absolute;
+              bottom: 0;
+              right: 0;
+              z-index: -1;
+
+              @include rwd1023 {
+                display: none;
+              }
+            }
+
+            img {
+              width: 100%;
+              max-width: 1533px;
+              border-radius: 24px 0 0 24px;
+
+              @include rwd1023 {
+                border-radius: 0;
+              }
+
+              @include rwd767 {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .newsArea {
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin: 0 0 100px;
+
+    @include rwd1023 {
+      margin: 0 0 60px;
+    }
+
+    @include rwd767 {
+      margin: 0 0 40px;
+    }
+
+    .boxContent {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      margin: 0 auto;
+      border-radius: 12px;
+      padding: 32px 80px 40px;
+
+      @include rwd1023 {
+        padding: 24px 32px 32px;
+      }
+
+      @include rwd767 {
+        padding: 16px;
+      }
+
+      .mainTitle {
+        margin: 0;
+      }
+
+      .newsBox {
+        margin: 50px 0 0;
+
+        @include rwd1023 {
+          margin: 32px 0 0;
+        }
+
+        @include rwd767 {
+          margin: 25px 0 0;
+        }
+
+        ul {
+          margin: 0 0 40px;
+
+          @include rwd1023 {
+            margin: 0 0 24px;
+          }
+
+          @include rwd767 {
+            margin: 0 0 16px;
+          }
+
+          li {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid $main_gray;
+            gap: 0 24px;
+            word-break: keep-all;
+
+            @include rwd1023 {
+              gap: 0 16px;
+              padding: 12px 0;
+            }
+
+            @include rwd767 {
+              padding: 6px 0;
+              gap: 0 8px;
+              flex-wrap: wrap;
+            }
+
+            &:first-of-type {
+              padding: 0 0 16px;
+              border-top: 0;
+
+              @include rwd1023 {
+                padding: 0 0 12px;
+              }
+
+              @include rwd767 {
+                padding: 0 0 8px;
+              }
+            }
+
+            .date {
+              font-size: $FM;
+              color: $main_blue;
+
+              @include rwd1023 {
+                font-size: 0.875rem;
+              }
+
+              @include rwd767 {
+                font-size: 0.75rem;
+                width: 100%;
+              }
+            }
+
+            .type {
+              font-size: 1.125rem;
+              font-weight: 600;
+              border-radius: 17px;
+              background: linear-gradient($main_blue, #0053bf);
+              color: #fff;
+              width: 104px;
+              min-width: 104px;
+              height: 34px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              @include rwd1023 {
+                font-size: 0.875rem;
+                width: 84px;
+                min-width: 84px;
+                height: 28px;
+              }
+
+              @include rwd767 {
+                display: none;
+              }
+            }
+
+            .title {
+              display: inline-flex;
+              align-items: center;
+              gap: 0 8px;
+              transition: $tr_C;
+
+              &.hasType::before {
+                @include rwd767 {
+                  display: flex;
+                }
+              }
+
+              &::before {
+                content: attr(data-type);
+                font-size: 0.75rem;
+                font-weight: 600;
+                border-radius: 17px;
+                background: linear-gradient($main_blue, #0053bf);
+                color: #fff;
+                width: 64px;
+                min-width: 64px;
+                height: 21px;
+                align-items: center;
+                justify-content: center;
+                display: none;
+              }
+
+              &:hover {
+                color: $main_blue;
+              }
+
+              p {
+                font-size: $FS;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 1;
+                white-space: normal;
+                word-break: break-all;
+                overflow: hidden;
+
+                @include rwd1023 {
+                  font-size: 1rem;
+                }
+
+                @include rwd767 {
+                  font-size: 0.75rem;
+                  -webkit-line-clamp: 2;
+                }
+              }
+            }
+          }
+        }
+
+        .btnBox {
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+  .mainTitle {
+    color: $main_blue;
+    font-size: 2.875rem;
+    display: inline-flex;
+    justify-content: center;
+    letter-spacing: 0px;
+    font-weight: 600;
+    margin: 0 0 72px 0;
+
+    @include rwd1439 {
+      font-size: $FL;
+    }
+
+    @include rwd1023 {
+      font-size: $FM;
+      margin: 0 0 48px 0;
+    }
+
+    @include rwd767 {
+      font-size: $FS;
+      margin: 0 0 24px 0;
+    }
+
+    &.column {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      z-index: 2;
+      word-break: keep-all;
+      position: relative;
+      translate: 0;
+
+      &::after {
+        content: "";
+        width: 3px;
+        height: calc(100% + 14px);
+        background: $main_orange;
+        position: absolute;
+        top: -4px;
+        right: -24px;
+        rotate: 35deg;
+        opacity: 0.8;
+      }
+
+      span {
+        translate: 0;
+        margin: 14px 0 0 8px;
+
+        &::after {
+          display: none;
+
+          @include rwd1023 {
+            display: block;
+          }
+        }
+      }
+    }
+
+    &.noneLine {
+      &::after {
+        display: none;
+      }
+    }
+
+    span {
+      font-size: $FM;
+      color: $main_orange;
+      opacity: 0.8;
+      translate: 26px 75%;
+      font-weight: 700;
+      position: relative;
+
+      @include rwd1439 {
+        translate: 24px 75%;
+        font-size: 1.125rem;
+      }
+
+      @include rwd1023 {
+        font-size: 13px;
+        translate: 10px 75%;
+      }
+
+      &::after {
+        content: "";
+        width: 3px;
+        height: 77px;
+        background: $main_orange;
+        position: absolute;
+        top: -50%;
+        left: -16px;
+        rotate: 35deg;
+        opacity: 0.8;
+
+        @include rwd1439 {
+          height: 62px;
+          left: -12px;
+        }
+
+        @include rwd1023 {
+          width: 2px;
+          height: 32px;
+          rotate: 35deg;
+          left: -5px;
+          top: calc(-50% + 2px);
+        }
+      }
+    }
+  }
+}

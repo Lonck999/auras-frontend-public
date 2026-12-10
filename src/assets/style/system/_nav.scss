@@ -1,0 +1,982 @@
+$blueLinear: linear-gradient(to bottom, #0053bf 0%, #1d2973 100%);
+$blueLinearHover: linear-gradient(to bottom, #1d2973 0%, #0053bf 100%);
+
+header {
+  // &:has(nav ul li.has:hover) {
+  //   .blackBg {
+  //     opacity: 1;
+  //     pointer-events: inherit;
+  //   }
+  // }
+
+  & + * {
+    padding-top: 111px;
+
+    @include rwd1679 {
+      padding-top: 92px;
+    }
+
+    @include rwd1279 {
+      padding-top: 79px;
+    }
+
+    @include rwd1023 {
+      padding-top: 77px;
+    }
+  }
+
+  .blackBg {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    // backdrop-filter: blur(10px);
+    background: rgba(#000, 0.6);
+    z-index: 98;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: $tr_Op;
+
+    &.focus {
+      opacity: 1;
+      pointer-events: inherit;
+    }
+  }
+
+  .menuBox {
+    padding: 12px 40px 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    align-items: flex-end;
+    gap: 0 24px;
+
+    @include rwd1679 {
+      padding: 12px 32px;
+    }
+
+    @include rwd1439 {
+      padding: 12px 24px;
+    }
+
+    @include rwd1279 {
+      padding: 12px 16px;
+    }
+
+    @include rwd1023 {
+      position: fixed;
+      height: 77px;
+      padding: 18px 0 18px 16px;
+      align-items: center;
+      z-index: 99;
+    }
+
+    h1 {
+      margin: auto 0;
+
+      @include rwd1679 {
+        width: 300px;
+      }
+
+      @include rwd1439 {
+        width: 240px;
+      }
+
+      @include rwd1279 {
+        width: 200px;
+      }
+
+      @include rwd1023 {
+        width: auto;
+        display: flex;
+        align-items: center;
+      }
+
+      a {
+        display: inline-flex;
+
+        img {
+          @include rwd1023 {
+            height: 41px;
+          }
+        }
+      }
+    }
+
+    .menu {
+      display: flex;
+      align-items: flex-end;
+      font-size: $FM;
+
+      @include rwd1679 {
+        font-size: $FS;
+      }
+
+      @include rwd1279 {
+        font-size: 1rem;
+      }
+
+      @include rwd1023 {
+        align-items: center;
+        font-size: $FS;
+      }
+
+      nav {
+        height: 100%;
+        margin: 0 0 -12px 0;
+
+        @include rwd1023 {
+          position: fixed;
+          background: $main_light_blue;
+          left: 0;
+          width: 100%;
+          top: 77px;
+          opacity: 0;
+          pointer-events: none;
+          transition: $tr_Op, transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+          transform: translateY(10px);
+        }
+
+        &.focus {
+          @include rwd1023 {
+            opacity: 1;
+            pointer-events: inherit;
+            transform: translateY(0);
+          }
+        }
+
+        &.stopHover{
+          pointer-events: none;
+        }
+
+        &.grandStop{
+          *{
+            @include rwd1023 {
+              pointer-events: none !important;
+            }
+          }
+        }
+
+        ul {
+          display: flex;
+          align-items: flex-end;
+          align-items: center;
+          // height: 100%;
+
+          @include rwd1023 {
+            flex-flow: column;
+            overflow: auto;
+            height: calc(100vh - 77px);
+            padding: 0 0 150px 0;
+          }
+
+          li {
+            @include rwd1023 {
+              width: 100%;
+            }
+
+            &:hover {
+              > a {
+                color: $main_light_blue;
+                font-weight: 900;
+
+                @include rwd1023 {
+                  color: #fff;
+                }
+              }
+
+              > div {
+                opacity: 1;
+                pointer-events: inherit;
+
+                @include rwd1023 {
+                  opacity: 0;
+                }
+              }
+            }
+
+            &:first-child .focus {
+              @include rwd1023 {
+                padding-top: 40px;
+              }
+            }
+
+            > a {
+              padding: 16px 20px 40px 20px;
+              display: block;
+              white-space: nowrap;
+
+              @include rwd1679 {
+                padding: 16px 18px 32px 18px;
+              }
+
+              @include rwd1439 {
+                padding: 16px 12px 34px 12px;
+              }
+
+              @include rwd1279 {
+                padding: 16px 8px 32px 8px;
+              }
+
+              @include rwd1023 {
+                color: #fff;
+                font-size: $FS;
+                padding: 0 0 0 24px;
+                display: flex;
+                align-items: center;
+                border-bottom: 1px solid rgba(#fff, 0.3);
+                box-shadow: 0 0 1px 0 rgba($main_blue, 0.5);
+                position: relative;
+                width: 100%;
+                padding: 16px;
+                font-weight: 600;
+                white-space: wrap;
+              }
+
+              &:hover {
+                color: $main_light_blue;
+
+                @include rwd1023 {
+                  color: #fff;
+                }
+              }
+            }
+
+            &.has {
+              > a {
+                &.focus {
+                  &:before {
+                    @include rwd1023 {
+                      opacity: 0;
+                    }
+                  }
+
+                  &:after {
+                    @include rwd1023 {
+                      transform: rotate(0deg);
+                    }
+                  }
+
+                  & ~ div {
+                    @include rwd1023 {
+                      opacity: 1;
+                      width: 100%;
+                      pointer-events: inherit;
+                    }
+
+                    .sMenu {
+                      @include rwd1023 {
+                        grid-template-rows: 1fr;
+                      }
+
+                      a{
+                        @include rwd1023 {
+                        pointer-events: all;
+                        }
+                      }
+                    }
+                  }
+                }
+
+                &:after,
+                &::before {
+                  @include rwd1023 {
+                    content: "";
+                    position: absolute;
+                    width: 18px;
+                    height: 2px;
+                    background: #fff;
+                    border-radius: 3px;
+                    right: 16px;
+                    transition: $tr_Op, $tr_T;
+                  }
+                }
+
+                &:after {
+                  @include rwd1023 {
+                    transform: rotate(90deg);
+                  }
+                }
+              }
+            }
+
+            > div {
+              position: absolute;
+              left: 0;
+              width: 100%;
+              top: 100%;
+              z-index: 40;
+              background: url("@/assets/image/header/bg_2.webp") no-repeat;
+              background-size: cover;
+              // background-color: linear-gradient(261deg,  #1D4C9E #1C7B9F);
+              // background: transparent linear-gradient(261deg, #1E489D 0%, #1D4C9E 58%, #1C7B9F 100%) 0% 0% no-repeat padding-box;
+              color: #fff;
+              padding: 40px 120px 80px;
+              display: flex;
+              align-items: flex-start;
+              opacity: 0;
+              pointer-events: none;
+              transition: $tr_Op;
+              box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+              // position: relative;
+
+              @include rwd1679 {
+                padding: 32px 32px 64px 50px;
+              }
+
+              @include rwd1439 {
+                padding: 32px 24px 64px 50px;
+              }
+
+              @include rwd1279 {
+                padding: 20px 16px 40px 24px;
+              }
+
+              @include rwd1023 {
+                position: unset;
+                padding: 0;
+                background: $main_blue;
+              }
+
+              &::before{
+                // content: "";
+                background: url("@/assets/image/header/bg.webp") top left no-repeat;
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                z-index: -1;
+                pointer-events: none;
+
+                @include rwd1023{
+                  display: none;
+                }
+              }
+
+              div {
+                display: flex;
+                position: relative;
+                z-index: 4;
+
+                &.title {
+                  display: flex;
+                  flex-flow: column;
+                  gap: 8px 0;
+                  white-space: nowrap;
+                  padding-right: 67px;
+
+                  @include rwd1439 {
+                    padding-right: 47px;
+                  }
+
+                  @include rwd1279 {
+                    padding-right: 27px;
+                  }
+
+                  @include rwd1023 {
+                    display: none;
+                  }
+
+                  p {
+                    text-align: left;
+                    color: rgba(#fff,0.75);
+                    
+                    &:first-child {
+                      font-size: 2.25rem;
+                      line-height: 58px;
+                      // width: 453px;
+                      color: rgba(#fff,0.55);
+                      width: fit-content;
+
+                      @include rwd1679 {
+                        font-size: 2rem;
+                        // width: 410px;
+                      }
+
+                      @include rwd1439 {
+                        font-size: 1.75rem;
+                      }
+
+                      @include rwd1279 {
+                        font-size: 1.5rem;
+                      }
+
+                      @include rwd1023 {
+                        width: auto;
+                      }
+                    }
+                  }
+                }
+
+                &.sMenu {
+                  margin-top: 70px;
+                  width: 100%;
+
+                  @include rwd1023 {
+                    margin-top: 0;
+                    display: grid;
+                    grid-template-rows: 0fr;
+                    transition: grid-template-rows 0.3s ease-out;
+                  }
+
+                  > div {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                    gap: 40px 16px;
+                    width: 100%;
+
+                    @include rwd1679 {
+                      gap: 32px 16px;
+                    }
+
+                    @include rwd1439 {
+                      gap: 24px 16px;
+                    }
+
+                    // @include rwd1279 {
+                    //   gap: 24px 16px;
+                    // }
+
+                    @include rwd1023 {
+                      gap: 0px 24px;
+                      width: auto;
+                      overflow: hidden;
+                    }
+
+                    @include rwd1023 {
+                      min-height: 0;
+                      flex-flow: column;
+                    }
+                  }
+
+                  a {
+                    color: #fff;
+                    display: block;
+                    position: relative;
+                    word-break: keep-all;
+                    width: calc((100% - 48px) / 4);
+                    padding: 0 0 0 13px;
+                    height: fit-content;
+
+                    @include rwd1023 {
+                      border-bottom: 1px solid rgba(#fff, 0.3);
+                      font-size: $FXS;
+                      color: rgba(#fff, 0.7);
+                      font-weight: 600;
+                      width: 100%;
+                      display: flex;
+                      align-items: center;
+                      padding: 16px;
+                      flex-shrink: 0;
+                      pointer-events: none;
+                    }
+
+                    &:after {
+                      content: "";
+                      position: absolute;
+                      top: 16px;
+                      left: 0;
+                      width: 5px;
+                      height: 5px;
+                      background: #fff;
+                      transition: $tr_H,$tr_Tp;
+
+                      @include rwd1679{
+                        top: 14px;
+                      }
+
+                      @include rwd1279{
+                        top: 11px;
+                      }
+                    }
+
+                    &:hover {
+                      &::after {
+                        height: 100%;
+                        top: 0;
+                        opacity: 1;
+
+                        @include rwd1023 {
+                          display: none;
+                        }
+                      }
+                    }
+
+                    > img {
+                      width: 8px;
+                      margin: 0 4px 0 0;
+                      display: none;
+                      transform: rotate(90deg);
+
+                      @include rwd1023 {
+                        display: block;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      > div {
+        margin: auto 0 auto 20px;
+        display: flex;
+        gap: 0 24px;
+
+        @include rwd1679 {
+          margin: auto 0 auto 18px;
+          gap: 0 18px;
+        }
+
+        @include rwd1439 {
+          margin: auto 0 auto 14px;
+          gap: 0 14px;
+        }
+
+        @include rwd1279 {
+          margin: auto 0 auto 14px;
+          gap: 0 14px;
+        }
+
+        @include rwd1023 {
+          margin: 0;
+          gap: 0;
+        }
+
+        button {
+          border: none;
+          background: url("@/assets/image/header/blueBg.png");
+          width: 50px;
+          height: 50px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          position: relative;
+          cursor: pointer;
+          box-shadow: 0 0 8px rgba(#000, 0.2);
+          transition: $tr_Bs, $tr_Bg;
+
+          @include rwd1679 {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+          }
+
+          @include rwd1023 {
+            display: none;
+          }
+
+          &.lang {
+            font-size: 1rem;
+
+            @include rwd1679 {
+              font-size: 14px;
+              padding: 0 0 5px 0;
+            }
+
+            img {
+              position: absolute;
+              bottom: 2px;
+              transform: rotate(180deg);
+              width: 10px;
+            }
+          }
+
+          img {
+            width: 24px;
+
+            @include rwd1679 {
+              width: 18px;
+            }
+          }
+
+          &:hover {
+            background: url("@/assets/image/header/blueBgH.png");
+            box-shadow: 0 0 8px rgba(#000, 0.3) inset, 0 0 4px rgba(#000, 0.2);
+          }
+        }
+
+        a {
+          display: none;
+          position: relative;
+
+          @include rwd1023 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 60px;
+          }
+
+          &.rwdSearBtn {
+            @include rwd1023 {
+              order: 2;
+            }
+          }
+
+          &.rwdLanBtn {
+            @include rwd1023 {
+              order: 1;
+            }
+          }
+
+          &.rwdHamBtn {
+            @include rwd1023 {
+              order: 3;
+            }
+          }
+
+          &:nth-of-type(3) {
+            @include rwd1023 {
+              order: 3;
+            }
+          }
+
+          &:last-child {
+            @include rwd1023 {
+              gap: 4px 0;
+              flex-flow: column;
+              align-items: flex-end;
+              position: relative;
+              width: 50px;
+            }
+
+            &.focus {
+              span {
+                &:nth-child(2) {
+                  @include rwd1023 {
+                    display: none;
+                  }
+                }
+
+                &:nth-child(1) {
+                  @include rwd1023 {
+                    width: 19px;
+                    transform: rotate(45deg);
+                    top: 29px;
+                  }
+                }
+
+                &:nth-child(3) {
+                  @include rwd1023 {
+                    width: 19px;
+                    transform: rotate(-45deg);
+                    top: 29px;
+                  }
+                }
+              }
+            }
+          }
+
+          &.focus {
+            &:after {
+              @include rwd1023 {
+                display: block;
+              }
+            }
+          }
+
+          &:after {
+            content: "";
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 6px 6px 6px;
+            border-color: transparent transparent $main_light_blue transparent;
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            display: none;
+          }
+
+          span {
+            @include rwd1023 {
+              background: $main_light_blue;
+              height: 2px;
+              border-radius: 3px;
+              transition: $tr_W, $tr_T;
+              position: absolute;
+              right: 16px;
+            }
+
+            &:nth-child(1) {
+              @include rwd1023 {
+                width: 15px;
+                top: 23px;
+              }
+            }
+
+            &:nth-child(2) {
+              @include rwd1023 {
+                width: 19px;
+                top: 29px;
+              }
+            }
+
+            &:nth-child(3) {
+              @include rwd1023 {
+                width: 11px;
+                top: 35px;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .search {
+      position: absolute;
+      top: 100%;
+      left: 0px;
+      width: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: $tr_Op;
+
+      @include rwd1023 {
+        background: $main_light_blue;
+        height: 116px;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        gap: 16px;
+      }
+
+      &.focus {
+        opacity: 1;
+        pointer-events: inherit;
+      }
+
+      input {
+        outline: none;
+        text-overflow: ellipsis;
+        border: none;
+        background: rgb(75, 78, 90);
+        color: rgb(168, 169, 173);
+        height: 60px;
+        padding-left: 236px;
+        width: 100%;
+        font-size: $FM;
+        height: 100px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        // -webkit-filter: brightness(.85);
+        transition: -webkit-filter 0.3s ease-out;
+        box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+
+        @include rwd1679 {
+          padding-left: 126px;
+        }
+
+        @include rwd1439 {
+          padding-left: 108px;
+        }
+
+        @include rwd1023 {
+          background: $main_light_blue;
+          padding: 0;
+          color: #fff;
+          font-size: $FXS;
+          padding: 8px 16px;
+          border: 1px solid #fff;
+          border-radius: 8px;
+          height: 36px;
+          background: #ffffff0d 0% 0% no-repeat padding-box;
+          font-weight: 600;
+        }
+
+        &:focus {
+          // -webkit-filter: brightness(1);
+        }
+
+        &::placeholder {
+          color: rgb(168, 169, 173);
+
+          @include rwd1023 {
+            color: #fff;
+          }
+        }
+      }
+
+      .rwdSearch {
+        display: none;
+
+        @include rwd1023 {
+          display: block;
+          width: 22px;
+        }
+      }
+
+      button {
+        position: absolute;
+        right: 120px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        opacity: 0.5;
+        transition: $tr_Op;
+        cursor: pointer;
+
+        @include rwd1679 {
+          right: 32px;
+        }
+
+        @include rwd1023 {
+          right: 16px;
+        }
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    .langSelect {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0 80px;
+      height: 100px;
+      font-size: $FM;
+      font-weight: bolder;
+      width: 100%;
+      background: rgb(75, 78, 90);
+      box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: $tr_Op;
+      padding: 0 120px;
+
+      @include rwd1679 {
+        padding: 0 32px;
+      }
+  
+      @include rwd1439 {
+        padding: 0 24px;
+      }
+  
+      @include rwd1279 {
+        padding: 0 16px;
+      }
+
+      @include rwd1023 {
+        background: $main_light_blue;
+        font-size: 1rem;
+        gap: 0;
+        justify-content: space-around;
+      }
+
+      &.focus {
+        opacity: 1;
+        pointer-events: inherit;
+      }
+
+      a {
+        color: rgb(168, 169, 173);
+        transition: $tr_C;
+        // font-family: "微軟正黑體";
+        position: relative;
+
+        @include rwd1023 {
+          color: rgba(#fff, 0.5);
+          display: flex;
+          align-items: center;
+        }
+
+        &:after {
+          content: "";
+          position: absolute;
+          bottom: -12px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: #fff;
+          border-radius: 6px;
+          transition: $tr_W, $tr_Op;
+          opacity: 0;
+
+          @include rwd1023 {
+            display: none;
+          }
+        }
+
+        &.focus,
+        &:hover {
+          color: #fff;
+
+          &::after {
+            width: 100%;
+            opacity: 1;
+          }
+        }
+
+        &.focus {
+          img {
+            @include rwd1023 {
+              display: block;
+            }
+          }
+        }
+
+        img {
+          display: none;
+
+          @include rwd1023 {
+            width: 8px;
+            transform: rotate(90deg);
+            margin: 0 4px 0 0;
+          }
+        }
+      }
+
+      button {
+        position: absolute;
+        right: 120px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        opacity: 0.5;
+        transition: $tr_Op;
+        cursor: pointer;
+
+        @include rwd1679 {
+          right: 32px;
+        }
+
+        @include rwd1023 {
+          top: calc(100% + 16px);
+          right: 50%;
+          transform: translateX(50%);
+          background: rgba(#000, 0.5);
+          border-radius: 50%;
+          width: 45px;
+          height: 45px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

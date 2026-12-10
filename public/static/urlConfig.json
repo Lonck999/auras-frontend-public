@@ -1,0 +1,5 @@
+{
+    "url": "http://api.example.com/CmsApi/api",
+    "baseUrl": "http://api.example.com/CMSFS/QualityAndCertifications/",
+    "fileUrl": "https://api.example.com/CMSFS/assets/"
+}

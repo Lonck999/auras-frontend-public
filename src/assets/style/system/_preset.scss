@@ -1,0 +1,84 @@
+// @import url("https://fonts.googleapis.com/css2?family=Josefin+Sans&family=Noto+Sans+TC:wght@400;500;700&family=Roboto&display=swap");
+
+$main: #484848;
+$main_blue: #1d2973;
+$main_light_blue: #1e489d;
+$main_orange: #de6e40;
+$main_gray: #bcbcbc;
+
+$FontFamily: "Noto Sans TC", "微軟正黑體", sans-serif;
+
+$FXS: 0.9375rem;
+$FS: 1.25rem;
+$FM: 1.5rem;
+$FL: 2rem;
+$FXL: 2.875rem;
+
+$tr_C: color 0.3s ease-out;
+$tr_Op: opacity 0.3s ease-out;
+$tr_Bs: box-shadow 0.3s ease-out;
+$tr_F: fill 0.3s ease-out;
+$tr_Bg: background 0.3s ease-out;
+$tr_T: transform 0.3s ease-out;
+$tr_W: width 0.3s ease-out;
+$tr_MW: min-width 0.3s ease-out;
+$tr_G: gap 0.3s ease-out;
+$tr_H: height 0.3s ease-out;
+$tr_P: padding 0.3s ease-out;
+$tr_Bd: border 0.3s ease-out;
+$tr_Ol: outline 0.3s ease-out;
+$tr_Tp: top 0.3s ease-out;
+$tr_Rt: right 0.3s ease-out;
+$tr_Gtr: grid-template-rows 0.3s ease-out;
+$tr_M: margin 0.3s ease-out;
+
+///////////////////////mixin///////////////////////
+@mixin flex($ai: center, $jc: center) {
+  display: flex;
+  align-items: $ai;
+  justify-content: $jc;
+}
+
+@mixin rwd1919 {
+  @media screen and (max-width: 1919px) {
+    @content;
+  }
+}
+
+@mixin rwd1679 {
+  @media screen and (max-width: 1679px) {
+    @content;
+  }
+}
+
+@mixin rwd1439 {
+  @media screen and (max-width: 1439px) {
+    @content;
+  }
+}
+
+@mixin rwd1279 {
+  @media screen and (max-width: 1279px) {
+    @content;
+  }
+}
+
+@mixin rwd1023 {
+  @media screen and (max-width: 1023px) {
+    @content;
+  }
+}
+
+@mixin rwd767 {
+  @media screen and (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin rwd576 {
+  @media screen and (max-width: 576px) {
+    @content;
+  }
+}
+
+///////////////////////keyframes///////////////////////
